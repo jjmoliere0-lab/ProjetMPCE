@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>FinScope MPME Haïti 2023 | Tableau de bord sectoriel</title>
+    <!-- Google Fonts & Font Awesome 6 (gratuit, icônes légères) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Barre de navigation claire -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-chart-line"></i> FinScope <span>MPME Haïti 2023</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#apercu">Aperçu</a></li>
+                <li><a href="#chiffres">Chiffres clés</a></li>
+                <li><a href="#inclusion">Inclusion financière</a></li>
+                <li><a href="#credit-epargne">Crédit & épargne</a></li>
+                <li><a href="#defis">Défis & impact</a></li>
+                <li><a href="#recommandations">Recommandations</a></li>
+            </ul>
+            <div class="nav-toggle"><i class="fas fa-bars"></i></div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Section Héro -->
+        <header class="hero" id="apercu">
+            <div class="hero-content">
+                <h1>Micro, petites et moyennes entreprises <br> en Haïti</h1>
+                <p>Enquête nationale FinScope 2023 — État des lieux, inclusion financière et perspectives de développement</p>
+                <div class="hero-stats-mini">
+                    <span><i class="fas fa-store"></i> 660 845 propriétaires</span>
+                    <span><i class="fas fa-users"></i> 1,12 M d'employés</span>
+                    <span><i class="fas fa-chart-simple"></i> 485 Mrds Gdes PIB</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Section : Introduction & méthodologie -->
+        <section class="container section-intro">
+            <div class="card-grid">
+                <div class="info-card">
+                    <i class="fas fa-clipboard-list"></i>
+                    <h3>Méthodologie</h3>
+                    <p>Échantillon de <strong>5 310 propriétaires</strong> d’entreprises, représentatif au niveau national, zones urbaines/rurales. Entreprises de moins de 251 employés, âge ≥15 ans.</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-handshake"></i>
+                    <h3>Partenariat stratégique</h3>
+                    <p>Mené sous l’égide de la BRH, avec l’appui de l’USAID, MEDA, FinMark Trust et le Ministère de l’Économie et des Finances.</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-chart-pie"></i>
+                    <h3>Objectifs</h3>
+                    <p>Mesurer la taille du secteur MPME, analyser l’accès aux services financiers, identifier les obstacles et fournir une base de référence pour les politiques publiques.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section : Chiffres clés (KPI) -->
+        <section id="chiffres" class="stats-section">
+            <div class="container">
+                <h2 class="section-title"><i class="fas fa-chart-simple"></i> Chiffres structurants du secteur MPME</h2>
+                <div class="stats-grid">
+                    <div class="stat-card"><i class="fas fa-building"></i><div class="stat-number">660 845</div><div class="stat-label">Propriétaires MPME</div><small>dont 89% entrepreneurs individuels</small></div>
+                    <div class="stat-card"><i class="fas fa-user-friends"></i><div class="stat-number">1 122 557</div><div class="stat-label">Employés (TP, temps partiel, saisonniers)</div></div>
+                    <div class="stat-card"><i class="fas fa-chart-line"></i><div class="stat-number">485 Mrds</div><div class="stat-label">Contribution au PIB (Gourdes)</div><small>~4,2 milliards USD (2023)</small></div>
+                    <div class="stat-card"><i class="fas fa-venus-mars"></i><div class="stat-number">67%</div><div class="stat-label">Entreprises dirigées par des femmes</div></div>
+                    <div class="stat-card"><i class="fas fa-user-graduate"></i><div class="stat-number">35%</div><div class="stat-label">Jeunes propriétaires (15-35 ans)</div></div>
+                    <div class="stat-card"><i class="fas fa-file-signature"></i><div class="stat-number">11%</div><div class="stat-label">Entreprises formelles (enregistrées)</div><small>89% informelles</small></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Inclusion financière + graphiques -->
+        <section id="inclusion" class="container">
+            <h2 class="section-title"><i class="fas fa-coins"></i> Inclusion financière : panorama</h2>
+            <div class="flex-charts">
+                <div class="chart-box">
+                    <h3>Niveau d’accès aux services financiers</h3>
+                    <canvas id="inclusionChart" width="400" height="300" style="max-width:100%; height:auto;"></canvas>
+                    <p class="chart-note">*Catégories non exclusives (chevauchements possibles) – source FinScope 2023</p>
+                </div>
+                <div class="chart-box">
+                    <h3>Moyens de paiement dominants</h3>
+                    <canvas id="paymentChart" width="400" height="300" style="max-width:100%; height:auto;"></canvas>
+                    <p class="chart-note"><i class="fas fa-money-bill-wave"></i> 99% des transactions en cash, seulement 2% débit direct.</p>
+                </div>
+            </div>
+            <div class="insight-banner">
+                <i class="fas fa-university"></i>
+                <div><strong>14% bancarisées</strong> · <strong>15% autres institutions formelles</strong> (IMF, coopératives) · <strong>58% utilisent mécanismes informels</strong> · <strong>30% totalement exclus</strong></div>
+            </div>
+        </section>
+
+        <!-- Crédit, épargne et assurance -->
+        <section id="credit-epargne" class="bg-light">
+            <div class="container">
+                <h2 class="section-title"><i class="fas fa-hand-holding-usd"></i> Accès au crédit, épargne & assurance</h2>
+                <div class="grid-2col">
+                    <div class="card-white">
+                        <h3>Sources de crédit</h3>
+                        <canvas id="creditChart" width="400" height="250"></canvas>
+                        <ul class="stat-list">
+                            <li><i class="fas fa-check-circle"></i> Crédit bancaire : 5%</li>
+                            <li><i class="fas fa-check-circle"></i> Autre formel : 5%</li>
+                            <li><i class="fas fa-check-circle"></i> Crédit informel (usuriers, tontines) : 13%</li>
+                            <li><i class="fas fa-times-circle"></i> N’empruntent pas : 80% (barrières multiples)</li>
+                        </ul>
+                    </div>
+                    <div class="card-white">
+                        <h3>Épargne & assurance</h3>
+                        <div class="stat-badge"><span>55%</span> utilisent l’épargne informelle (sabotaj, groupes d’épargne)</div>
+                        <div class="stat-badge warning"><span>3%</span> seulement des MPME disposent d’une assurance (couvre surtout le propriétaire)</div>
+                        <div class="stat-badge info"><span>95%</span> des comptes bancaires sont personnels → confusion comptable</div>
+                        <p><i class="fas fa-chart-line"></i> Les groupes d’épargne informels restent le premier canal d’épargne pour 55% des entreprises.</p>
+                    </div>
+                </div>
+                <!-- tableau registres financiers -->
+                <div class="table-wrapper">
+                    <h3>Tenue des états financiers (faible formalisation)</h3>
+                    <table>
+                        <thead>
+                            <tr><th>Type d’enregistrement</th><th>MPME concernées (%)</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Ventes totales réalisées</td><td>5%</td></tr>
+                            <tr><td>Dépenses d’exploitation</td><td>5%</td></tr>
+                            <tr><td>Revenu après dépenses</td><td>4%</td></tr>
+                            <tr><td>Dettes/créances clients</td><td>3%</td></tr>
+                            <tr><td>Aucune tenue formelle</td><td>~92%</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Défis, impact COVID & insécurité -->
+        <section id="defis" class="container">
+            <h2 class="section-title"><i class="fas fa-exclamation-triangle"></i> Défis majeurs et résilience</h2>
+            <div class="challenge-grid">
+                <div class="challenge-card"><i class="fas fa-virus"></i><h4>Impact Covid-19</h4><p>60% des MPME ont subi des pertes ; 53% ont vu leur revenu chuter.</p></div>
+                <div class="challenge-card"><i class="fas fa-hand-fist"></i><h4>Troubles sociopolitiques</h4><p>53% des entreprises déclarent des pertes dues à l’insécurité et aux mouvements sociaux. 15% de pertes importantes.</p></div>
+                <div class="challenge-card"><i class="fas fa-cash-register"></i><h4>Dépendance au cash</h4><p>99% des transactions en liquide : vulnérabilité aux vols et faible traçabilité.</p></div>
+                <div class="challenge-card"><i class="fas fa-file-invoice"></i><h4>Obstacle à la formalisation</h4><p>Manque de documents, asymétrie d’information, difficulté d’accès au crédit formel.</p></div>
+            </div>
+            <div class="quote-block">
+                <i class="fas fa-quote-left"></i> 97% des MPME dépendent d’une clientèle de passage ; accès numérique limité.
+            </div>
+        </section>
+
+        <!-- Recommandations stratégiques -->
+        <section id="recommandations" class="rec-section">
+            <div class="container">
+                <h2 class="section-title light"><i class="fas fa-bullhorn"></i> Recommandations – feuille de route</h2>
+                <div class="rec-grid">
+                    <div class="rec-item"><i class="fas fa-1"></i> <strong>Formaliser les MPME</strong> – Au-delà de la fiscalité, soutien technique et documents simplifiés.</div>
+                    <div class="rec-item"><i class="fas fa-2"></i> <strong>Digitaliser les paiements</strong> – Réduire la dépendance au cash et améliorer la résilience.</div>
+                    <div class="rec-item"><i class="fas fa-3"></i> <strong>Élargir l’offre de crédit formel</strong> – Adapter les produits aux micros entreprises (faible documentation).</div>
+                    <div class="rec-item"><i class="fas fa-4"></i> <strong>Distinguer comptes personnels / professionnels</strong> – Pour un meilleur accès au financement.</div>
+                    <div class="rec-item"><i class="fas fa-5"></i> <strong>Définition nationale des MPME</strong> – Standard pour cibler les politiques publiques.</div>
+                    <div class="rec-item"><i class="fas fa-6"></i> <strong>Renforcer la résilience post-COVID et face à l’insécurité</strong> – Accompagnement et formation.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Partenaires institutionnels -->
+        <footer id="partenaires">
+            <div class="container footer-inner">
+                <div class="footer-logos">
+                    <span>BRH</span> <span>MEF</span> <span>MCI</span> <span>USAID</span> <span>MEDA</span> <span>FinMark Trust</span>
+                </div>
+                <p>Enquête FinScope MPME Haïti 2023 – Rapport réalisé avec le soutien technique de FinMark Trust et Diagnostic & Development Group SA.<br>
+                Banque de la République d’Haïti · Ministère de l’Économie et des Finances · Projet ATTEINDRE/USAID</p>
+                <p class="copyright"><i class="far fa-copyright"></i> Données officielles – Pocket guide FinScope MPME 2023 – Tous droits réservés.</p>
+            </div>
+        </footer>
+    </main>
+
+    <script src="main.js"></script>
+</body>
+</html>
